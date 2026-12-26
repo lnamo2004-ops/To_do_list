@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2fb"><title>My Little Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f5fb;--paper:#fff;--ink:#302b3a;--muted:#898294;--line:#eee8f2;--lav:#e9e0f6;--pink:#f8e5eb;--green:#e5f1e8;--blue:#e5eff8;--gold:#f8efd9;--shadow:0 8px 26px #47375c0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Aref Ruqaa","Nunito",Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:760px;margin:auto;padding:18px 15px 42px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 18px}.brand{font-family:"Caveat","Aref Ruqaa",cursive;font-size:31px;font-weight:700;letter-spacing:.3px;color:#67547e}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.iconbtn{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;color:#6d607c}
+.hero{background:linear-gradient(125deg,#eee7f8,#f9eaf0 70%,#f8f0df);border-radius:25px;padding:20px;box-shadow:var(--shadow);margin-bottom:15px}
+.herotop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.date{font-size:13px;color:#786b87}.hero h1{font-family:"Caveat","Aref Ruqaa",cursive;font-size:31px;margin:8px 0 4px;font-weight:700}.hero p{margin:0;color:#796f82;font-size:13px}
+.progressrow{display:flex;justify-content:space-between;align-items:center;margin-top:19px;font-size:13px}.track{height:9px;background:#ffffffa8;border-radius:20px;overflow:hidden;margin-top:8px}.fill{height:100%;background:#9c83b9;border-radius:20px;width:0;transition:.25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 18px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px 10px;box-shadow:var(--shadow)}.stat b{font-size:19px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:#756b80;font-size:12px}.tabs button.active{background:#76628d;color:white;border-color:#76628d}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 10px}.toolbar h2{font-size:19px;margin:0}.small{font-size:12px;color:var(--muted)}
+.category{background:var(--paper);border:1px solid var(--line);border-radius:20px;margin:10px 0;padding:14px;box-shadow:var(--shadow)}.cathead{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.catname{display:flex;align-items:center;gap:9px;font-weight:750;font-size:16px}.dot{width:31px;height:31px;border-radius:11px;display:grid;place-items:center;font-size:16px}.catcount{font-size:11px;color:var(--muted)}
+.task{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #f4f0f5;min-height:42px}.task:last-of-type{border-bottom:0}.task input[type=checkbox]{appearance:none;width:20px;height:20px;border:1.6px solid #d7cfdf;border-radius:7px;flex:none;margin:0;display:grid;place-items:center}.task input:checked{background:#9079a9;border-color:#9079a9}.task input:checked:after{content:"✓";color:white;font-size:14px;font-weight:bold}.task label{font-size:13px;flex:1;line-height:1.5}.task.done label{text-decoration:line-through;color:#aaa3b0}.task small{color:#aaa;font-size:10px}
+.addline{display:flex;gap:7px;margin-top:10px}.addline input,.modal input,.modal select{min-width:0;flex:1;border:1px solid var(--line);background:#fcfbfd;border-radius:12px;padding:10px;color:var(--ink);outline:none}.addbtn{background:#f0eaf6;color:#6d587f;border-radius:12px;padding:0 14px;font-size:18px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:12px;color:#71657f;font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}.panel h3{margin:0 0 10px;font-size:15px}.streakgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.streak{border:1px solid var(--line);border-radius:14px;padding:11px;background:#fff}.streak b{font-size:16px}.streak div{font-size:11px;color:var(--muted);margin-top:4px}
+.daynav{display:flex;align-items:center;gap:8px}.daynav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:#766783}
+.note{font-size:11px;color:var(--muted);line-height:1.7}.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.toggle:last-child{border:0}.switch{width:42px;height:24px;border-radius:20px;background:#ddd;position:relative;flex:none}.switch:after{content:"";position:absolute;width:18px;height:18px;background:#fff;top:3px;right:3px;border-radius:50%;transition:.2s}.switch.on{background:#927bad}.switch.on:after{right:21px}
+.modalback{position:fixed;inset:0;background:#241d2d66;display:none;align-items:flex-end;justify-content:center;padding:15px;z-index:5}.modalback.show{display:flex}.modal{background:white;border-radius:23px;padding:19px;width:min(100%,500px);box-shadow:0 20px 70px #0002}.modal h3{margin:0 0 13px}.modalrow{display:flex;gap:8px;margin:10px 0}.primary{background:#76628d;color:white;padding:11px 15px;border-radius:12px}.secondary{background:#f2edf6;color:#6e5c80;padding:11px 15px;border-radius:12px}.hidden{display:none!important}
+@media(min-width:600px){.app{padding:25px}.streakgrid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><div class="app">
+<header><div><div class="brand">My Little Life ✿</div><div class="sub">small steps, lovely days</div></div><button class="iconbtn" onclick="openSettings()">⚙ الإعدادات</button></header>
+<section class="hero">
+ <div class="herotop"><div><div class="date" id="dateLabel"></div><h1 id="greeting">Bonjour, belle âme ♡</h1><p id="quote">Chaque petit pas compte.</p></div><div style="font-size:34px">🌷</div></div>
+ <div class="progressrow"><span>إنجاز اليوم</span><b id="percent">0%</b></div><div class="track"><div class="fill" id="bar"></div></div>
+</section>
+<div class="stats"><div class="stat"><b id="doneCount">0/0</b><span>المهام المنجزة</span></div><div class="stat"><b id="streakCount">0 🔥</b><span>أفضل عادة مستمرة</span></div><div class="stat"><b id="weekCount">0%</b><span>إنجاز هذا الأسبوع</span></div></div>
+<div class="toolbar"><div class="daynav"><button onclick="changeDay(-1)">‹</button><span id="dayTitle" class="small"></span><button onclick="changeDay(1)">›</button></div><button class="pill" onclick="goToday()">اليوم</button></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="toolbar"><h2 id="sectionTitle">كل المهام</h2><span class="small" id="taskSummary"></span></div>
+<div id="taskArea"></div>
+<div class="actions"><button class="pill" onclick="showStreaks()">♡ سجل الاستمرارية</button><button class="pill" onclick="openAdd()">＋ إضافة مهمة</button><button class="pill" onclick="openSettings()">⚙ تخصيص الروتين</button></div>
+<div id="streakPanel" class="panel hidden"><h3>عاداتكِ المستمرة ✨</h3><div class="streakgrid" id="streakGrid"></div><p class="note">يُحتسب الستريك من الأيام التي علّمتِ فيها المهمة كمكتملة. المهام غير المجدولة وأيام الدورة لا تُحسب كأيام فائتة.</p></div>
+<div class="panel"><h3>ملاحظات اليوم</h3><input id="dayNote" placeholder="اكتبي أي شيء تبين تتذكرينه..." style="width:100%;border:1px solid var(--line);border-radius:12px;padding:11px" onchange="saveNote()"></div>
+<p class="note">بياناتكِ محفوظة على هذا المتصفح والجهاز. افتحي الملف في Safari ويمكنكِ اختيار «إضافة إلى الشاشة الرئيسية» ليظهر مثل التطبيق. خذي نسخة احتياطية من الإعدادات دورياً.</p>
+</div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<script>
+const categories=[
+{id:'sante',name:'Santé',emoji:'♡',color:'#e5f1e8',tasks:[
+['صيام متقطع','daily'],['كرياتين','daily','creatine'],['فيتامين','daily','vitamin'],['اهتمّ بسكري','daily','diabetes'],['عشر آلاف خطوة','daily','steps'],['حساب الماكروز','daily','macros'],['٨ علب ماء','daily','water'],['أتمرن','workout','workout'],['إطالة','daily']
+]},
+{id:'faire',name:'Faire',emoji:'⌂',color:'#f8eddf',tasks:[
+['مهام بعد الاستيقاظ','daily'],['أختار صور','daily'],['أخطط لبكره','daily'],['أساعد ماما','daily'],['أقول لبابا','daily'],['أرتب','daily'],['أرتب استديو','daily'],['أسهم','daily']
+]},
+{id:'beaute',name:'Beauté',emoji:'✧',color:'#f8e6ec',tasks:[
+['أهتمّ ببشرتي','daily'],['كريم توحيد اللون','daily'],['شاور','interval:3','shower'],['غسل شعري وتسريحه','interval:14','hair']
+]},
+{id:'allah',name:'Allah',emoji:'☾',color:'#eee8f8',tasks:[
+['قرآن','daily','quran'],['سورة الملك','daily'],['أسمع قرآن','daily'],['أحوقل','daily','hawqala'],['دعاء','daily'],['أذكار الصباح','daily'],['أذكار المساء','daily'],['دعاء قبل النوم','daily'],['أردد مع الأذان','daily'],
+['الفجر','prayer','prayer'],['الظهر','prayer','prayer'],['العصر','prayer','prayer'],['المغرب','prayer','prayer'],['العشاء','prayer','prayer'],['الوتر','daily']
+]},
+{id:'futur',name:'Futur',emoji:'✎',color:'#e5eff8',tasks:[
+['بودكاست','language'],['Duolingo','daily','duolingo'],['كتاب','language','book'],['أذاكر IELTS','daily','ielts'],['ساعة لتعلم اللغة','language','language']
+]},
+{id:'bonheur',name:'Bonheur',emoji:'☼',color:'#f8efd9',tasks:[
+['أتأمل','daily'],['أنام بوقت مناسب','daily'],['أتصفح السوشال ميديا','daily'],['أنشر ستوري','daily'],['مشاهدة مسلسل ١','daily'],['مسلسل ٢','daily'],['مشاهدة فيلم','daily'],['سماع أغنية','daily'],['ألعب لعبة','daily'],['بلايستيشن','daily'],['رسم','daily'],['كتابة','daily']
+]}
+];
+const langActivities=['بودكاست','قراءة كتاب','تعلم مصطلحات من السوشال ميديا','Shadowing','تعلم الترجمة','محادثة مع AI','تدريب استماع أو نطق'];
+const dayNames=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const todayISO=()=>{let d=new Date();return localDate(d)};
+function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+let state=JSON.parse(localStorage.getItem('mll_state')||'{}');
+state.checks ||= {};state.custom ||= [];state.notes ||= {};state.settings ||= {workoutDays:[0,2,4,6],period:false,languageMode:'rotate',showerEvery:3,hairEvery:14};state.lastDone ||= {};
+let selectedDate=todayISO(),active='all';
+function save(){localStorage.setItem('mll_state',JSON.stringify(state))}
+function dateKey(){return selectedDate}
+function checked(id){return !!(state.checks[dateKey()]||{})[id]}
+function setChecked(id,v){state.checks[dateKey()] ||= {};state.checks[dateKey()][id]=v;if(v)state.lastDone[id]=dateKey();save();render()}
+function taskId(cat,name){return cat+'::'+name}
+function isDue(task,cat,name){
+ let type=task[1],d=parseDate(selectedDate),dow=d.getDay();
+ if(type==='daily')return true;
+ if(type==='prayer')return !state.settings.period;
+ if(type==='workout')return state.settings.workoutDays.includes(dow);
+ if(type==='language')return true;
+ if(type.startsWith('interval:')){
+  let n=Number(type.split(':')[1]),last=state.lastDone[taskId(cat,name)];
+  if(!last)return true;return Math.floor((d-parseDate(last))/86400000)>=n;
+ }
+ return true;
+}
+function dueTasks(catFilter='all'){
+ let arr=[];
+ categories.forEach(c=>{if(catFilter!=='all'&&catFilter!==c.id)return;c.tasks.forEach(t=>{if(isDue(t,c.id,t[0]))arr.push({cat:c.id,name:t[0],meta:t[2]||'',type:t[1]})})});
+ state.custom.forEach(t=>{if((catFilter==='all'||catFilter===t.cat)&&(!t.date||t.date===selectedDate))arr.push({cat:t.cat,name:t.name,meta:'custom',type:'daily'})});
+ // Daily language: one selected strategy per date, plus Duolingo/IELTS stay independent
+ let lang=arr.filter(t=>t.type==='language');if(lang.length){let day=Math.floor((parseDate(selectedDate)-new Date(2026,0,4))/86400000);let pick=langActivities[((day%langActivities.length)+langActivities.length)%langActivities.length];arr=arr.filter(t=>t.type!=='language');arr.push({cat:'futur',name:'ساعة اللغة: '+pick,meta:'language',type:'language'})}
+ // Bills only on day 27
+ if(parseDate(selectedDate).getDate()===27 && (catFilter==='all'||catFilter==='faire')){arr.push({cat:'faire',name:'سداد الفواتير وحساب فلوسي',meta:'monthly',type:'monthly'})}
+ return arr;
+}
+function render(){
+ let d=parseDate(selectedDate);
+ document.getElementById('dateLabel').textContent=d.toLocaleDateString('fr-FR-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const quotes=['Tu es capable de plus que tu ne le crois.','Un petit pas chaque jour mène loin.','Fais de ton mieux, le reste suivra.','Chaque jour est une nouvelle chance.','La constance crée de grandes choses.','Prends ton temps, mais avance.','Tu construis une belle version de toi-même.','Les petits progrès méritent de grandes célébrations.','Aujourd’hui, choisis de croire en toi.','Sois fière de chaque effort.','Un esprit calme peut accomplir beaucoup.','Tu n’as pas besoin d’être parfaite, juste régulière.','Les beaux résultats prennent du temps.','Avance à ton rythme, avec confiance.','Fais de cette journée quelque chose de doux.','Chaque effort compte, même le plus discret.','Tu mérites la vie que tu construis.','Respire, souris et recommence.','La discipline est une forme d’amour envers soi.','Aujourd’hui est une page blanche.','Reste patiente : tu es en chemin.','Célèbre le progrès, pas la perfection.','Tu peux recommencer autant de fois qu’il le faut.','Un jour à la fois, tu y arriveras.','Mets de la douceur dans tes ambitions.','Ta meilleure compétition, c’est toi-même.','Les habitudes d’aujourd’hui créent demain.','Fais-toi confiance et continue.','Même lentement, tu avances.','Que cette journée soit pleine de belles petites victoires.'];
+ const dayNumber=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/86400000);
+ document.getElementById('quote').textContent=quotes[(dayNumber-1)%quotes.length];
+ document.getElementById('dayTitle').textContent=selectedDate===todayISO()?'اليوم':d.toLocaleDateString('fr-FR-u-ca-gregory',{weekday:'short',day:'numeric',month:'short'});
+ document.getElementById('dayNote').value=state.notes[selectedDate]||'';
+ let all=dueTasks(),done=all.filter(t=>checked(taskId(t.cat,t.name))).length,pct=all.length?Math.round(done/all.length*100):0;
+ document.getElementById('percent').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';document.getElementById('doneCount').textContent=done+'/'+all.length;
+ document.getElementById('streakCount').textContent=bestStreak()+' 🔥';document.getElementById('weekCount').textContent=weekProgress()+'%';
+ let tabs=[['all','الكل'],...categories.map(c=>[c.id,c.name])];document.getElementById('tabs').innerHTML=tabs.map(([id,n])=>`<button class="${active===id?'active':''}" onclick="active='${id}';render()">${n}</button>`).join('');
+ document.getElementById('sectionTitle').textContent=active==='all'?'كل المهام':categories.find(c=>c.id===active)?.name||'المهام';
+ let shown=dueTasks(active);document.getElementById('taskSummary').textContent=shown.filter(t=>checked(taskId(t.cat,t.name))).length+' / '+shown.length;
+ let html='';
+ let cats=active==='all'?categories:categories.filter(c=>c.id===active);
+ cats.forEach(c=>{let list=shown.filter(t=>t.cat===c.id);if(!list.length&&active!=='all'){};html+=`<section class="category"><div class="cathead"><div class="catname"><span class="dot" style="background:${c.color}">${c.emoji}</span>${c.name}</div><span class="catcount">${list.filter(t=>checked(taskId(t.cat,t.name))).length}/${list.length}</span></div>`;
+ list.forEach(t=>{let id=taskId(t.cat,t.name),v=checked(id);html+=`<div class="task ${v?'done':''}"><input type="checkbox" ${v?'checked':''} onchange="setChecked(${JSON.stringify(id)},this.checked)"><label>${esc(t.name)}</label>${t.type==='workout'?'<small>جدول التمرين</small>':t.meta==='monthly'?'<small>شهري</small>':''}</div>`});
+ html+=`<div class="addline"><input id="add-${c.id}" placeholder="مهمة إضافية في ${c.name}..." onkeydown="if(event.key==='Enter')addInline('${c.id}')"><button class="addbtn" onclick="addInline('${c.id}')">＋</button></div></section>`});
+ if(!html)html='<div class="panel">ما فيه مهام مجدولة هنا اليوم ♡</div>';
+ document.getElementById('taskArea').innerHTML=html;
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addInline(cat){let el=document.getElementById('add-'+cat),name=el.value.trim();if(!name)return;state.custom.push({cat,name,date:selectedDate===todayISO()?null:selectedDate});save();render()}
+function changeDay(n){let d=parseDate(selectedDate);d.setDate(d.getDate()+n);selectedDate=localDate(d);render()}
+function goToday(){selectedDate=todayISO();render()}
+function saveNote(){state.notes[selectedDate]=document.getElementById('dayNote').value;save()}
+function bestStreak(){let ids=['creatine','vitamin','steps','macros','water','workout','quran','hawqala','duolingo','ielts','language'];let best=0;ids.forEach(meta=>{let name=null,cat=null;categories.forEach(c=>c.tasks.forEach(t=>{if(t[2]===meta){name=t[0];cat=c.id}}));if(!name)return;let id=taskId(cat,name),n=0,d=parseDate(todayISO());for(let i=0;i<370;i++){let key=localDate(d);if(state.checks[key]?.[id])n++;else break;d.setDate(d.getDate()-1)}best=Math.max(best,n)});return best}
+function streakFor(id){let n=0,d=parseDate(todayISO());for(let i=0;i<370;i++){if(state.checks[localDate(d)]?.[id])n++;else break;d.setDate(d.getDate()-1)}return n}
+function weekProgress(){let d=parseDate(todayISO()),day=d.getDay(),start=new Date(d);start.setDate(d.getDate()-day);let total=0,done=0;for(let i=0;i<7;i++){let x=new Date(start);x.setDate(start.getDate()+i);let key=localDate(x),list=dueTasksFor(key);total+=list.length;done+=list.filter(t=>state.checks[key]?.[taskId(t.cat,t.name)]).length}return total?Math.round(done/total*100):0}
+function dueTasksFor(key){let old=selectedDate;selectedDate=key;let a=dueTasks();selectedDate=old;return a}
+function showStreaks(){let p=document.getElementById('streakPanel');p.classList.toggle('hidden');let items=[['الكرياتين','sante','كرياتين'],['الفيتامين','sante','فيتامين'],['المشي','sante','عشر آلاف خطوة'],['الماكروز','sante','حساب الماكروز'],['التمرين','sante','أتمرن'],['القرآن','allah','قرآن'],['الحوقلة','allah','أحوقل'],['Duolingo','futur','Duolingo'],['IELTS','futur','أذاكر IELTS'],['تعلم اللغة','futur','ساعة لتعلم اللغة'],['الصلوات في وقتها','allah','الفجر']];document.getElementById('streakGrid').innerHTML=items.map(([n,c,t])=>`<div class="streak"><b>${streakFor(taskId(c,t))} 🔥</b><div>${n}</div></div>`).join('')}
+function openAdd(){let opts=categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');document.getElementById('modal').innerHTML=`<h3>إضافة مهمة جديدة ✿</h3><div class="modalrow"><input id="newTask" placeholder="اسم المهمة"></div><div class="modalrow"><select id="newCat">${opts}</select><input id="newDate" type="date" value="${selectedDate}"></div><div class="modalrow"><button class="primary" onclick="saveNewTask()">إضافة المهمة</button><button class="secondary" onclick="closeModal()">إلغاء</button></div>`;showModal()}
+function saveNewTask(){let name=document.getElementById('newTask').value.trim(),cat=document.getElementById('newCat').value,date=document.getElementById('newDate').value;if(!name)return;state.custom.push({name,cat,date:date===todayISO()?null:date});save();closeModal();render()}
+function openSettings(){let days=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];document.getElementById('modal').innerHTML=`<h3>تخصيص روتينكِ ♡</h3><div class="note">اختاري أيام التمرين الأربعة. تقدرين تغييرها بأي وقت.</div>${days.map((d,i)=>`<label class="toggle">${d}<input type="checkbox" id="wd${i}" ${state.settings.workoutDays.includes(i)?'checked':''}></label>`).join('')}<div class="toggle"><span>وضع الدورة الشهرية (إخفاء الصلوات)</span><button class="switch ${state.settings.period?'on':''}" id="periodSwitch" onclick="this.classList.toggle('on')"></button></div><div class="toggle"><span>تكرار الشاور كل كم يوم؟</span><input id="showerN" type="number" min="1" max="30" value="${state.settings.showerEvery}" style="width:65px;padding:7px;border:1px solid var(--line);border-radius:8px"></div><div class="toggle"><span>غسل الشعر كل كم يوم؟</span><input id="hairN" type="number" min="1" max="60" value="${state.settings.hairEvery}" style="width:65px;padding:7px;border:1px solid var(--line);border-radius:8px"></div><div class="modalrow"><button class="primary" onclick="saveSettings()">حفظ التغييرات</button><button class="secondary" onclick="closeModal()">إلغاء</button></div><div class="actions"><button class="pill" onclick="exportData()">تصدير نسخة احتياطية</button><button class="pill" onclick="document.getElementById('importFile').click()">استعادة نسخة</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div>`;showModal()}
+function saveSettings(){state.settings.workoutDays=[0,1,2,3,4,5,6].filter(i=>document.getElementById('wd'+i).checked);state.settings.period=document.getElementById('periodSwitch').classList.contains('on');state.settings.showerEvery=Math.max(1,Number(document.getElementById('showerN').value)||3);state.settings.hairEvery=Math.max(1,Number(document.getElementById('hairN').value)||14);save();closeModal();render()}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-little-life-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();closeModal();render();alert('تمت استعادة النسخة ♡')}catch{alert('الملف غير صالح')}};r.readAsText(f)}
+function showModal(){document.getElementById('modalback').classList.add('show')}function closeModal(){document.getElementById('modalback').classList.remove('show')}
+render();
+</script></body></html>
