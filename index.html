@@ -115,7 +115,7 @@ function save(){
 }
 function dateKey(){return selectedDate}
 function checked(id){return !!(state.checks[dateKey()]||{})[id]}
-function setChecked(id,v){state.checks[dateKey()] ||= {};state.checks[dateKey()][id]=v;if(v)state.lastDone[id]=dateKey();save();render()}
+function setChecked(id,v){state.checks[dateKey()] ||= {};state.checks[dateKey()][id]=v;if(v)state.lastDone[id]=dateKey();render();save()}
 function taskId(cat,name){return cat+'::'+name}
 function isDue(task,cat,name){
  let type=task[1],d=parseDate(selectedDate),dow=d.getDay();
@@ -156,7 +156,7 @@ function render(){
  let html='';
  let cats=active==='all'?categories:categories.filter(c=>c.id===active);
  cats.forEach(c=>{let list=shown.filter(t=>t.cat===c.id);if(!list.length&&active!=='all'){};html+=`<section class="category"><div class="cathead"><div class="catname"><span class="dot" style="background:${c.color}">${c.emoji}</span>${c.name}</div><span class="catcount">${list.filter(t=>checked(taskId(t.cat,t.name))).length}/${list.length}</span></div>`;
- list.forEach(t=>{let id=taskId(t.cat,t.name),v=checked(id);html+=`<div class="task ${v?'done':''}"><input type="checkbox" ${v?'checked':''} onchange="setChecked(${JSON.stringify(id)},this.checked)"><label>${esc(t.name)}</label>${t.type==='workout'?'<small>جدول التمرين</small>':t.meta==='monthly'?'<small>شهري</small>':''}</div>`});
+ list.forEach(t=>{let id=taskId(t.cat,t.name),v=checked(id);html+=`<div class="task ${v?'done':''}"><input type="checkbox" data-task-id="${esc(id)}" ${v?'checked':''}><label>${esc(t.name)}</label>${t.type==='workout'?'<small>جدول التمرين</small>':t.meta==='monthly'?'<small>شهري</small>':''}</div>`});
  html+=`<div class="addline"><input id="add-${c.id}" placeholder="مهمة إضافية في ${c.name}..." onkeydown="if(event.key==='Enter')addInline('${c.id}')"><button class="addbtn" onclick="addInline('${c.id}')">＋</button></div></section>`});
  if(!html)html='<div class="panel">ما فيه مهام مجدولة هنا اليوم ♡</div>';
  document.getElementById('taskArea').innerHTML=html;
@@ -178,5 +178,6 @@ function saveSettings(){state.settings.workoutDays=[0,1,2,3,4,5,6].filter(i=>doc
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-little-life-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state=normalizeState(JSON.parse(r.result));save();closeModal();render();alert('تمت استعادة النسخة ♡')}catch{alert('الملف غير صالح')}};r.readAsText(f)}
 function showModal(){document.getElementById('modalback').classList.add('show')}function closeModal(){document.getElementById('modalback').classList.remove('show')}
+document.getElementById('taskArea').addEventListener('change',function(event){const input=event.target;if(input && input.matches('input[type=checkbox][data-task-id]'))setChecked(input.dataset.taskId,input.checked)});
 initializeStorage();
 </script></body></html>
